@@ -182,5 +182,7 @@ app.use((err, req, res, next) => {
   if (err.code === "23514" || err.code === "22P02") return res.status(400).json({ error: "Invalid data" });
   res.status(500).json({ error: "Internal server error" });
 });
-
-app.listen(PORT, () => console.log("Server running on http://localhost:" + PORT));
+if (require.main === module) {
+  app.listen(PORT, () => console.log("Server running on http://localhost:" + PORT));
+}
+module.exports = app;
